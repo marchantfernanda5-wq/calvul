@@ -1,0 +1,255 @@
+/* JJ Container — Calculadora UX+ (Bootstrap + BEM)
+   Objetivo: comodidad del usuario + estética limpia (azul/white).
+*/
+:root{
+  --jj-blue-950:#031a34;
+  --jj-blue-900:#052b55;
+  --jj-blue-800:#073a74;
+  --jj-blue-700:#0a4a92;
+  --jj-accent:#7fb5ff;
+
+  --jj-white:#ffffff;
+  --jj-white-85:rgba(255,255,255,.85);
+  --jj-white-70:rgba(255,255,255,.70);
+  --jj-white-60:rgba(255,255,255,.60);
+  --jj-border:rgba(255,255,255,.18);
+
+  --jj-radius:18px;
+  --jj-shadow: 0 18px 44px rgba(0,0,0,.30);
+  --jj-shadow-soft: 0 10px 22px rgba(0,0,0,.22);
+}
+
+body{
+  background: radial-gradient(1200px 700px at 18% 10%, var(--jj-blue-700), var(--jj-blue-950));
+  color: var(--jj-white);
+}
+
+.jjcalc__header{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.jjcalc__brand{
+  display:flex;
+  align-items:center;
+  gap: 12px;
+}
+
+.jjcalc__logo{
+  width: 46px;
+  height: 46px;
+  display:grid;
+  place-items:center;
+  border-radius: 14px;
+  border: 1px solid var(--jj-border);
+  background: rgba(255,255,255,.08);
+  box-shadow: var(--jj-shadow-soft);
+  font-size: 20px;
+}
+
+.jjcalc__title{
+  font-weight: 950;
+  letter-spacing: .2px;
+}
+
+.jjcalc__subtitle{
+  color: var(--jj-white-85);
+}
+
+.jjcalc__meta{
+  display:flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.jjcalc__pill{
+  display:inline-flex;
+  align-items:center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--jj-border);
+  background: rgba(0,0,0,.10);
+  color: var(--jj-white-85);
+  font-size: .9rem;
+}
+
+.jjcalc__card{
+  border: 1px solid var(--jj-border);
+  border-radius: var(--jj-radius);
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+  box-shadow: var(--jj-shadow);
+  overflow:hidden;
+}
+
+.jjcalc__panel{
+  padding: 18px;
+}
+
+.jjcalc__panel--left{
+  border-right: 1px solid var(--jj-border);
+}
+
+@media (max-width: 991px){
+  .jjcalc__panel--left{ border-right: 0; border-bottom: 1px solid var(--jj-border); }
+}
+
+.jjcalc__panel-title{
+  margin: 0 0 14px;
+  font-weight: 900;
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  font-size: 1rem;
+}
+
+.jjcalc__label{ color: var(--jj-white-85); font-size: .92rem; }
+.jjcalc__hint{ color: var(--jj-white-60); font-size: .9rem; }
+.jjcalc__small{ color: var(--jj-white-60); font-size: .86rem; }
+
+/* Segmented buttons (comfort) */
+.jjcalc__seg{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.jjcalc__segbtn{
+  border-radius: 16px;
+  border: 1px solid var(--jj-border);
+  background: rgba(0,0,0,.10);
+  color: var(--jj-white);
+  padding: 12px 12px;
+  text-align:left;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+  box-shadow: var(--jj-shadow-soft);
+}
+.jjcalc__segbtn:hover{ background: rgba(255,255,255,.08); transform: translateY(-1px); }
+.jjcalc__segbtn--active{
+  background: rgba(127,181,255,.18);
+  border-color: rgba(127,181,255,.55);
+}
+.jjcalc__segbtn-top{ display:block; font-weight: 950; font-size: 1.05rem; }
+.jjcalc__segbtn-sub{ display:block; color: var(--jj-white-70); font-size: .88rem; margin-top: 2px; }
+
+/* Chips */
+.jjcalc__chips{ display:flex; gap: 8px; flex-wrap: wrap; }
+.jjcalc__chip{
+  display:inline-flex;
+  gap: 8px;
+  align-items:baseline;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--jj-border);
+  background: rgba(0,0,0,.10);
+  color: var(--jj-white-85);
+  font-size: .86rem;
+}
+.jjcalc__chip-k{ color: var(--jj-white-60); }
+
+/* Inputs theme */
+.form-control,
+.input-group-text{
+  background-color: rgba(255,255,255,.08) !important;
+  border-color: var(--jj-border) !important;
+  color: var(--jj-white) !important;
+}
+.form-control::placeholder{ color: rgba(255,255,255,.55) !important; }
+.form-control:focus{
+  border-color: rgba(127,181,255,.55) !important;
+  box-shadow: 0 0 0 .2rem rgba(127,181,255,.16) !important;
+}
+.jjcalc__addon{ color: var(--jj-white-85); }
+
+.jjcalc__range{ accent-color: var(--jj-accent); }
+
+/* Presets */
+.jjcalc__presets{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.jjcalc__preset{
+  border-radius: 999px;
+  border: 1px solid var(--jj-border);
+  background: rgba(0,0,0,.10);
+  color: var(--jj-white-85);
+  padding: 8px 10px;
+  font-size: .88rem;
+  transition: background .12s ease, transform .12s ease, border-color .12s ease;
+}
+.jjcalc__preset:hover{
+  background: rgba(255,255,255,.08);
+  transform: translateY(-1px);
+}
+.jjcalc__preset--active{
+  background: rgba(127,181,255,.18);
+  border-color: rgba(127,181,255,.55);
+}
+
+/* Buttons */
+.jjcalc__actions{ display:flex; gap: 10px; flex-wrap: wrap; }
+.jjcalc__btn{
+  border: 1px solid var(--jj-border);
+  background: rgba(0,0,0,.10);
+  color: var(--jj-white);
+  display:inline-flex;
+  align-items:center;
+  gap: 8px;
+}
+.jjcalc__btn:hover{ background: rgba(255,255,255,.08); color: var(--jj-white); }
+.jjcalc__btn--primary{
+  background: rgba(127,181,255,.18);
+  border-color: rgba(127,181,255,.40);
+}
+.jjcalc__btn--primary:hover{
+  background: rgba(127,181,255,.26);
+  border-color: rgba(127,181,255,.55);
+}
+.jjcalc__btn-ghost{
+  border: 1px solid var(--jj-border);
+  background: rgba(255,255,255,.06);
+  color: var(--jj-white);
+}
+.jjcalc__btn-ghost:hover{ background: rgba(255,255,255,.10); color: var(--jj-white); }
+
+/* Micro summary line */
+.jjcalc__summaryline{
+  display:flex;
+  gap: 10px;
+  align-items:flex-start;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.08);
+  color: var(--jj-white-70);
+}
+
+/* Total */
+.jjcalc__total{
+  border: 1px solid var(--jj-border);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(127,181,255,.18), rgba(127,181,255,.08));
+  padding: 14px;
+  transition: transform .12s ease;
+}
+.jjcalc__total:hover{ transform: translateY(-1px); }
+.jjcalc__total-k{ color: var(--jj-white-85); font-size: .9rem; }
+.jjcalc__total-v{
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  font-weight: 950;
+  letter-spacing: .2px;
+}
+
+/* List */
+.jjcalc__subt{ font-size: .95rem; font-weight: 900; }
+.jjcalc__list{ padding-left: 18px; margin: 0; }
+.jjcalc__list li{ color: var(--jj-white-85); margin-bottom: .25rem; }
+
+.jjcalc__hr{
+  border-color: rgba(255,255,255,.12);
+  opacity: 1;
+  margin: 16px 0;
+}

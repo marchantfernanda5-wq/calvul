@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Calculadora referencial de envío JJ Container. Origen Osorno. Valor sujeto a cotización." />
+  <title>JJ Container — Calcula tu envío</title>
+
+  <!-- Bootstrap 5 (framework) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+
+<body>
+  <main class="jjcalc">
+    <div class="container py-4 py-lg-5">
+      <!-- Header -->
+      <header class="jjcalc__header mb-3 mb-lg-4">
+        <div class="jjcalc__brand">
+          <span class="jjcalc__logo" aria-hidden="true"><i class="bi bi-box-seam"></i></span>
+          <div class="jjcalc__brandcopy">
+            <h1 class="jjcalc__title mb-1">Calcula tu envío</h1>
+            <p class="jjcalc__subtitle mb-0">Valor referencial sujeto a cotización</p>
+          </div>
+        </div>
+
+        <div class="jjcalc__meta">
+          <span class="jjcalc__pill"><i class="bi bi-geo-alt"></i> Origen: <b>Osorno</b></span>
+          <span class="jjcalc__pill"><i class="bi bi-lightning-charge"></i> Resultado inmediato</span>
+        </div>
+      </header>
+
+      <!-- Card -->
+      <section class="jjcalc__card" aria-label="Calculadora de envío">
+        <div class="row g-0">
+          <!-- Left: inputs -->
+          <div class="col-12 col-lg-7">
+            <div class="jjcalc__panel jjcalc__panel--left">
+              <h2 class="jjcalc__panel-title">
+                <i class="bi bi-sliders2"></i>
+                Datos del traslado
+              </h2>
+
+              <!-- Container selector (slider + quick buttons) -->
+              <div class="mb-3">
+                <label class="jjcalc__label form-label" for="containerRange">Tipo de contenedor</label>
+
+                <div class="jjcalc__seg" role="group" aria-label="Selección rápida de contenedor">
+                  <button type="button" class="jjcalc__segbtn" id="btnC6">
+                    <span class="jjcalc__segbtn-top">6 m</span>
+                    <span class="jjcalc__segbtn-sub">Base + km</span>
+                  </button>
+                  <button type="button" class="jjcalc__segbtn" id="btnC12">
+                    <span class="jjcalc__segbtn-top">12 m</span>
+                    <span class="jjcalc__segbtn-sub">Solo km</span>
+                  </button>
+                </div>
+
+                <div class="jjcalc__chips mt-2">
+                  <span class="jjcalc__chip">
+                    <span class="jjcalc__chip-k">Selección</span>
+                    <b id="containerLabel">Contenedor marítimo 6 m</b>
+                  </span>
+                  <span class="jjcalc__chip">
+                    <span class="jjcalc__chip-k">Regla</span>
+                    <b id="ruleLabel">Base $160.000 + $2.000/km (si > 7 km)</b>
+                  </span>
+                </div>
+
+                <input
+                  class="form-range jjcalc__range mt-3"
+                  id="containerRange"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="1"
+                  value="0"
+                  aria-label="Selector deslizante de contenedor"
+                />
+                <div class="d-flex justify-content-between jjcalc__hint">
+                  <span>6 m</span>
+                  <span>12 m</span>
+                </div>
+              </div>
+
+              <!-- KM input + presets -->
+              <div class="mb-3">
+                <label class="jjcalc__label form-label" for="km">Distancia (km)</label>
+
+                <div class="input-group">
+                  <span class="input-group-text jjcalc__addon"><i class="bi bi-signpost-2"></i></span>
+                  <input
+                    class="form-control"
+                    id="km"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    step="0.1"
+                    placeholder="Ej: 12"
+                    aria-describedby="kmHelp kmError"
+                  />
+                  <button class="btn jjcalc__btn-ghost" type="button" id="btnMinus" title="Restar 1 km" aria-label="Restar 1 km">
+                    <i class="bi bi-dash-lg"></i>
+                  </button>
+                  <button class="btn jjcalc__btn-ghost" type="button" id="btnPlus" title="Sumar 1 km" aria-label="Sumar 1 km">
+                    <i class="bi bi-plus-lg"></i>
+                  </button>
+                </div>
+
+                <div class="jjcalc__presets mt-2" aria-label="Distancias rápidas">
+                  <button type="button" class="jjcalc__preset" data-km="5">5 km</button>
+                  <button type="button" class="jjcalc__preset" data-km="10">10 km</button>
+                  <button type="button" class="jjcalc__preset" data-km="20">20 km</button>
+                  <button type="button" class="jjcalc__preset" data-km="35">35 km</button>
+                </div>
+
+                <div id="kmHelp" class="jjcalc__hint mt-2">
+                  Para 6 m: si es ≤ 7 km (radio urbano), se cobra solo la base.
+                </div>
+                <div id="kmError" class="invalid-feedback">
+                  Ingresa un número válido (km ≥ 0).
+                </div>
+              </div>
+
+              <!-- Summary line -->
+              <div class="jjcalc__summaryline" aria-live="polite">
+                <i class="bi bi-info-circle"></i>
+                <span id="microSummary">Elige contenedor e ingresa km para ver el total.</span>
+              </div>
+
+              <!-- Actions -->
+              <div class="jjcalc__actions mt-3">
+                <button class="btn jjcalc__btn" id="btnReset" type="button">
+                  <i class="bi bi-eraser"></i> Limpiar
+                </button>
+                <button class="btn jjcalc__btn" id="btnCopy" type="button">
+                  <i class="bi bi-clipboard"></i> Copiar resumen
+                </button>
+                <a class="btn jjcalc__btn jjcalc__btn--primary" id="btnWhatsApp" href="#" target="_blank" rel="noopener">
+                  <i class="bi bi-whatsapp"></i> WhatsApp
+                </a>
+              </div>
+
+              <p class="jjcalc__small mt-3 mb-0">
+                <i class="bi bi-asterisk"></i>
+                Cálculo referencial. Puede variar por accesos, maniobras y coordinación.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: result -->
+          <div class="col-12 col-lg-5">
+            <aside class="jjcalc__panel jjcalc__panel--right">
+              <h2 class="jjcalc__panel-title">
+                <i class="bi bi-receipt"></i>
+                Total estimado
+              </h2>
+
+              <div class="jjcalc__total" aria-live="polite">
+                <p class="jjcalc__total-k mb-1">Monto</p>
+                <p class="jjcalc__total-v mb-1" id="totalValue">$0</p>
+                <p class="jjcalc__hint mb-0" id="totalHint">Ingresa los km para calcular.</p>
+              </div>
+
+              <div class="alert alert-info mt-3 mb-0 d-none" id="urbanAlert" role="status">
+                <i class="bi bi-buildings"></i>
+                Radio urbano (≤ 7 km): se cobra solo <b>$160.000</b>.
+              </div>
+
+              <div class="mt-3">
+                <h3 class="jjcalc__subt mb-2">Desglose</h3>
+                <ul class="jjcalc__list mb-0" id="breakdownList">
+                  <li>Selecciona contenedor e ingresa distancia.</li>
+                </ul>
+              </div>
+
+              <hr class="jjcalc__hr" />
+
+              <div class="jjcalc__small">
+                <div class="d-flex justify-content-between">
+                  <span>6 m</span>
+                  <span>Base $160.000 + $2.000/km (si > 7 km)</span>
+                </div>
+                <div class="d-flex justify-content-between mt-1">
+                  <span>12 m</span>
+                  <span>Rampla $3.000/km (sin descarga)</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Toast -->
+      <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+        <div id="liveToast" class="toast text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+          <div class="d-flex">
+            <div class="toast-body" id="toastMsg">Listo.</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
